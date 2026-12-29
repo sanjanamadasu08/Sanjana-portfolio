@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Make my updated portfolio</title>
+<body style="font:18px/1.6 sans-serif;max-width:520px;margin:60px auto;padding:0 20px">
+<h1>Make my updated portfolio</h1>
+<p>Choose your current index.html. A finished copy with the MBA update will download.</p>
+<input type="file" id="f" accept=".html,.htm">
+<p id="m" role="status"></p>
+<script>
+const add = "<!-- MBA UPDATE: paste all of this just above <\/body> in your index.html -->\n<script>\n(() => {\n  const $ = s => document.querySelector(s);\n  const set = (s, html) => { const el = $(s); if (el) el.innerHTML = html; };\n  const add = (s, where, html) => { const el = $(s); if (el) el.insertAdjacentHTML(where, html); };\n\n  document.title = 'Sanjana Madasu \u2013 MBA Candidate & Data Analyst';\n  set('.status-pill', '<span class=\"status-dot\"><\/span> Open to Internships &amp; Roles \u00b7 Bengaluru \u00b7 Hyderabad');\n  set('.hero-sub', 'MBA candidate and Data Analyst turning <strong>complex datasets<\/strong> into business decisions.<br>Focused on <strong>HR \u00b7 Sales &amp; Marketing \u00b7 Business Analytics<\/strong>, using SQL, Python and Power BI.');\n  phrases.push('HR analytics.', 'sales & marketing insights.', 'business operations.');\n\n  const resume = $('.btn-resume');\n  if (resume) resume.href = 'Sanjana_Madasu_Resume.pdf';\n\n  set('#about .section-title', 'MBA candidate and data analyst.<br>Professional overthinker by nature.');\n  add('.about-card p', 'afterend', \"<p>I'm now pursuing an <strong>MBA at M S Ramaiah University of Applied Sciences<\/strong>, bringing my data analytics background to people, sales, marketing and operations problems.<\/p>\");\n\n  const skill = (icon, title, tags) => `<div class=\"skill-card\"><div class=\"skill-icon\">${icon}<\/div><h3>${title}<\/h3><div class=\"tags\">${tags.map(t => `<span class=\"tag\">${t}<\/span>`).join('')}<\/div><\/div>`;\n  add('.skills-grid', 'afterbegin',\n    skill('\ud83e\udd1d', 'Human Resources', ['Talent Acquisition','Candidate Screening','Recruitment Analytics','Onboarding','Employee Engagement','Retention Analysis']) +\n    skill('\ud83d\udce3', 'Sales &amp; Marketing', ['Lead Generation','Pipeline Tracking','CRM','Campaign Analysis','Market Research','Digital Marketing']) +\n    skill('\ud83e\udded', 'Business &amp; Operations', ['Process Improvement','Budget Analysis','Stakeholder Management','Forecasting','Root Cause Analysis']));\n\n  set('.exp-date', 'Dec 2025 \u2013 Apr 2026');\n\n  add('.edu-card', 'beforebegin', '<div class=\"edu-card\"><h3 class=\"edu-degree\">Master of Business Administration (MBA)<\/h3><div class=\"edu-uni\">M S Ramaiah University of Applied Sciences, Bengaluru<\/div><div class=\"edu-meta\">2026 \u2013 Present \u00b7 Pursuing<\/div><\/div>');\n\n  document.querySelectorAll('.ach-card p').forEach(p => {\n    p.textContent = p.textContent.replace('earned while working full-time', 'earned alongside my studies');\n  });\n\n  set('#contact h2', 'Open to HR, Sales &amp; Marketing<br>and Business Analyst roles');\n  const line = document.querySelectorAll('.contact-box > p')[1];\n  if (line) line.textContent = 'Based in Bengaluru \u00b7 Also open to Data Analyst roles \u00b7 Open to relocation';\n})();\n<\/script>\n";
+const m = document.getElementById('m');
+document.getElementById('f').onchange = async e => {
+  const code = await e.target.files[0].text();
+  const i = code.lastIndexOf('</body>');
+  if (i < 0 || !code.includes('hero-sub')) { m.textContent = 'This is not your portfolio index.html. Choose that file.'; return; }
+  if (code.includes('MBA UPDATE')) { m.textContent = 'This file already has the update.'; return; }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([code.slice(0, i) + add + code.slice(i)], {type: 'text/html'}));
+  a.download = 'index.html';
+  a.click();
+  m.textContent = 'Done. Check your Downloads folder for index.html.';
+};
+</script>
